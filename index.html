@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="reset.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" media="print" href="print.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+  <title>SeedPrint</title>
+</head>
+<body>
+  <header>
+    <menu>
+      <li>
+        <a id="indexMenu" href="./index.html">preview</a>
+      </li>
+      <li>
+        <a id="templateMenu" href="./template.html">template</a>
+      </li>
+    </menu>
+  </header>
+  <section class="import-csv">
+    <input type="file" id="fileInput" accept=".csv" class="hidden"/>
+    <label for="fileInput" class="csvFile">Choose CSV file</label>
+    <div></div>
+    <!-- <input type="file" id="fileInput" accept=".csv"> -->
+  </section>
+  <div class="page" id="page">
+
+  </div>
+  <script>
+    if (window.location.href.includes('index')) {
+      const activeMenu = document.getElementById("indexMenu");
+      activeMenu.classList.add("active");
+    }
+  </script>
+  <script>
+        document.getElementById('fileInput').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            console.log(file)
+            if (file) {
+                Papa.parse(file, {
+                    header: true,
+                    complete: function(results) {
+                      const resultsToPrint = results.data.filter(element => element["a imprimer"].toLowerCase().includes("oui"))
+                      console.log('resultsToPrint', resultsToPrint.length);
+                      resultsToPrint.forEach((element, index) => {
+                          let page = document.getElementById("page");
+                          /* let pageNumber = Math.ceil(index / 4); */
+
+                          let sheet
+                          if ( index % 4 === 0) {
+                            sheet = document.createElement("div");
+                            sheet.classList.add("sheet", "print" );
+                            sheet.id.add
+                            page.appendChild(sheet)
+                          } else {
+                            sheet = page.lastElementChild;
+                          }
+
+                          const section = document.createElement("div");
+                          section.classList.add("section");
+                          sheet.appendChild(section);
+
+                          /* Description */
+                          const name = document.createElement("div");
+                          name.classList.add("name");
+                          name.innerHTML = element["Nom commun"];
+                          const latinName = document.createElement("div");
+                          latinName.classList.add("latin-name");
+                          latinName.innerHTML = element["Nom latin"];
+                          const picture = document.createElement("div");
+                          picture.classList.add("picture");
+                          const image = document.createElement("img");
+                          image.src = element["picture"];
+                          const description = document.createElement("div");
+                          description.classList.add("description");
+                          description.innerHTML = element["description"];
+                          const text = document.createElement("div");
+                          text.classList.add("text");
+                          const details = document.createElement("div");
+                          details.classList.add("details");
+                          const unorderedList = document.createElement("ul");
+                          const exposition = document.createElement("li");
+                          exposition.innerHTML = element["exposition"] ? "&bull; " + element["exposition"] : "";
+                          const cycle = document.createElement("li");
+                          cycle.innerHTML = element["cycle"] ? "&bull; " + element["cycle"] : "";
+                          const height = document.createElement("li");
+                          height.innerHTML = element["taille (H en m)"] ? "&bull; " + element["taille (H en m)"] : "";
+                          const type = document.createElement("li");
+                          type.innerHTML = element["type"] ? "&bull; " + element["type"] : "";
+                          const bloom = document.createElement("li");
+                          const prefix = element["type"] !== "ornementale" ? "récolte " : "floraison " ;
+                          bloom.innerHTML = element["floraison"] ? "&bull; " + prefix + element["floraison"] : "";
+
+                          /* Appendchild */
+                          section.appendChild(name);
+                          section.appendChild(latinName);
+                          section.appendChild(picture).appendChild(image);
+                          section.appendChild(text).appendChild(description)
+                          text.appendChild(details).appendChild(unorderedList);
+                          unorderedList.appendChild(type);
+                          unorderedList.appendChild(cycle);
+                          unorderedList.appendChild(height);
+                          unorderedList.appendChild(exposition);
+                          unorderedList.appendChild(bloom);
+                      });
+                    },
+                    error: function(error) {
+                        console.error('Error parsing CSV:', error);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

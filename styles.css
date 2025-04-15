@@ -1,0 +1,167 @@
+/* MAIN */
+
+.hidden {
+  display: none;
+}
+
+.csvFile {
+  border: 1px solid black;
+  padding: 0.5em 1em;
+  border-radius: 4px;
+  background-color: #efefef;
+  cursor: pointer;
+}
+
+body {
+  font-family: "Raleway", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+header {
+  background-color: oklch(21.6% 0.006 56.043);
+}
+
+menu {
+  display: flex;
+  justify-content: center;
+  gap: 2em;
+  text-transform: uppercase;
+  padding: 1em 0;
+}
+
+menu li {
+  background-color: oklch(26.8% 0.007 34.298);
+  border: 1px solid oklch(14.7% 0.004 49.25);
+}
+
+menu li a {
+  display: flex;
+  padding: 1em 2em;
+  color: oklch(0.71 0.01 56.259);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+menu li a:hover {
+  color: oklch(97% 0.001 106.424);
+}
+
+menu li a.active {
+  color: oklch(97% 0.001 106.424);
+}
+
+.import-csv {
+  padding: 5em 0;
+  text-align: center;
+}
+
+/* PAGE */
+
+.sheet {
+  margin: 0;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+  page-break-after: always;
+  /** Paper size **/
+  width: 210mm; 
+  height: 296mm;
+  /** Padding area **/
+  padding: 15mm;
+  /* Divide sheet in 4 */
+  display: grid;
+  flex: 1;
+  justify-content: center;
+  grid-template-columns: repeat(2, 85mm);
+  grid-template-rows: repeat(2, 128mm);
+  column-gap: 10mm; /* Same as 2 x padding */
+  row-gap: 10mm; /* Same as 2 x padding */
+}
+
+/* .sheet .section {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+} */
+
+/* .sheet .section {
+  background-color: white;
+  outline-style: solid;
+  outline-color: white;
+  outline-width: 10mm;
+  border: 1px solid silver;
+} */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  outline: 1px dashed lightgray;
+  outline-offset: 5mm;
+  /* background-color: lightblue; */
+
+}
+
+.name {
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 2mm 0;
+}
+
+.latin-name {
+  text-align: center;
+  font-style: italic;
+  font-size: 12px;
+  /* padding: 2mm 0; */
+}
+
+.picture {
+  text-align: center;
+  padding: 5mm 0 5mm;
+}
+
+img {
+  height: 50mm;
+  width: 50mm;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.text {
+  /* background-color: aquamarine; */
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.description {
+  font-weight: 300;
+  text-align: justify;
+  /* padding: 2mm 0; */
+  line-height: normal;
+}
+
+.details ul {
+  display: grid;
+  /* grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr); */
+  grid-template-columns: repeat(2, auto);
+  grid-template-rows: repeat(2, auto);
+  column-gap: 1em;
+  row-gap: 0.5em;
+  /* padding: 4mm 0 2mm; */
+  font-weight: 300;
+}
+
+/** For screen preview **/
+@media screen {
+  .sheet {
+    /* background-color: lightcoral; */
+    box-shadow: 0 .5mm 2mm rgba(0,0,0,.3);
+    margin: 5mm auto;
+  }
+}
