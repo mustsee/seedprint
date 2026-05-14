@@ -1,0 +1,227 @@
+/* MAIN */
+
+.hidden {
+  display: none;
+}
+
+.csvFile {
+  border: 1px solid black;
+  padding: 0.5em 1em;
+  border-radius: 4px;
+  background-color: #efefef;
+  cursor: pointer;
+}
+
+.import-csv {
+  padding: 5em 0;
+  text-align: center;
+}
+
+/* PAGE */
+
+.potorange {
+  color: #c95a26ff;
+}
+
+.bg-bg-potorange {
+  background-color: #bfba93ff;
+}
+
+.bg-potorange {
+  background: url('./bg-potorange.svg');
+  background-repeat: round;
+}
+
+.ornerose {
+  color: #b63b7dff;
+}
+
+.bg-bg-ornerose {
+  background-color: #e1d4edff;
+}
+
+.bg-ornerose {
+  background: url('./bg-ornerose.svg');
+  background-repeat: round;
+}
+
+.arovert {
+  color: #4d7e50ff;
+}
+
+.bg-bg-arovert {
+  background-color: #def3e7ff;
+}
+
+.bg-arovert {
+  background: url('./bg-arovert.svg');
+  background-repeat: round;
+}
+
+.sheet {
+  margin: 0;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+  page-break-after: always;
+  /** Paper size **/
+  width: 210mm;
+  height: 296mm;
+  /** Padding area **/
+  padding-top: 10mm;
+  /* Divide sheet in 4 */
+  display: grid;
+  flex: 1;
+  justify-content: center;
+  grid-template-columns: repeat(2, 95mm);
+  grid-template-rows: repeat(2, 138mm);
+  column-gap: 0.5mm;
+  /* Same as 2 x padding */
+  row-gap: 0mm;
+  /* Same as 2 x padding */
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  padding: 0mm 5mm;
+  /* outline: 1px dashed lightgray; */
+  /* outline-offset: 5mm; */
+  /* background-color: lightblue; */
+}
+
+.section div:last-of-type {
+  margin-top: auto;
+}
+
+.name {
+  padding-top: 7mm;
+  height: 64px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  /* padding: 2mm 0; */
+  font-family: "Love Ya Like A Sister", cursive;
+  font-weight: 400;
+  font-style: normal;
+  font-size: xx-large;
+}
+
+.latin-name {
+  height: 12px;
+  text-align: center;
+  font-size: 12px;
+  font-family: "Glass Antiqua", cursive;
+  padding: 1mm 0;
+}
+
+.picture {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  height: 58mm;
+  width: inherit;
+  /* background: url('./bg-arovert-circle.svg');
+  background-repeat: round; */
+  /* padding: 5mm 0 5mm; */
+}
+
+.bg-arovert-circle {
+  background: url('./bg-arovert-circle.svg');
+  background-repeat: round;
+  width: 63mm;
+}
+
+.bg-ornerose-circle {
+  background: url('./bg-ornerose-circle.svg');
+  background-repeat: round;
+  width: 63mm;
+}
+
+.bg-potorange-circle {
+  background: url('./bg-potorange-circle.svg');
+  background-repeat: round;
+  width: 63mm;
+}
+
+img {
+  position: absolute;
+  height: 57mm;
+  width: 62mm;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.text {
+  /* display: flex;
+  flex: 1;
+  flex-direction: column; */
+  font-size: 14px;
+  font-family: "Glass Antiqua", cursive;
+}
+
+.description {
+  font-weight: 300;
+  text-align: center;
+  padding: 3mm 4mm;
+  line-height: 1.2em;
+}
+
+.details {
+  display: flex;
+  justify-content: space-between;
+  padding: 0mm 4mm;
+}
+
+.type {
+  padding: 2mm 1mm 1mm;
+  text-transform: uppercase;
+}
+
+.months {
+  padding: 0 1mm;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+}
+
+.months div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 24px;
+  width: 24px;
+}
+
+.months .bg-bg-ornerose {
+  background-color: #b63b7dff;
+  border-radius: 50%;
+  color: initial;
+}
+
+.months .bg-bg-arovert {
+  background-color: #4d7e50ff;
+  border-radius: 50%;
+  color: initial;
+}
+
+.months .bg-bg-potorange {
+  background-color: #c95a26ff;
+  border-radius: 50%;
+  color: initial;
+}
+
+.bottom-desc {
+  padding-bottom: 7mm;
+  font-size: 14px;
+  font-family: "Glass Antiqua", cursive;
+}
+
+/** For screen preview **/
+@media screen {
+  .sheet {
+    /* background-color: lightcoral; */
+    box-shadow: 0 .5mm 2mm rgba(0, 0, 0, .3);
+    margin: 5mm auto;
+  }
+}

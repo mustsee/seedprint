@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="reset.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" media="print" href="print.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Glass+Antiqua&family=Love+Ya+Like+A+Sister&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+
+    <title>Seed Print 2026</title>
+</head>
+
+<body>
+    <header></header>
+    <section class="import-csv">
+        <input type="file" id="fileInput" accept=".csv" class="hidden" />
+        <label for="fileInput" class="csvFile">Choose CSV file</label>
+    </section>
+    <div class="page" id="page"></div>
+    <script>
+        // ---------------------------------------------------------------------------
+        // Helper: create a DOM element with a CSS class and optional inner HTML
+        // ---------------------------------------------------------------------------
+        function el(tag, cssClass, html) {
+            const element = document.createElement(tag);
+            if (cssClass) element.classList.add(...cssClass.split(' '));
+            if (html !== undefined) element.innerHTML = html;
+            return element;
+        }
+
+        // ---------------------------------------------------------------------------
+        // Build the image element for a plant card.
+        // Uses a local file when a "custom image" filename is provided,
+        // otherwise falls back to the remote URL stored in the "picture" column.
+        // ---------------------------------------------------------------------------
+        function createPlantImage(plant) {
+            const img = document.createElement("img");
+            img.src = plant["custom image"]
+                ? `./plants/${plant["custom image"]}.jpg`
+                : plant["picture"];
+            return img;
+        }
+
+        // ---------------------------------------------------------------------------
+        // Build the <ul> of plant details (cycle, height, exposition, bloom/harvest).
+        // Items with no value are rendered as empty <li> elements to preserve layout.
+        // ---------------------------------------------------------------------------
+        function createDetailsList(plant) {
+            const harvestLabel = plant["type"] !== "ornementale" ? "récolte" : "floraison";
+
+            const items = [
+                plant["cycle"] ? `&bull; ${plant["cycle"]}` : "",
+                plant["exposition"] ? `&bull; ${plant["exposition"]}` : "",
+                plant["taille (H en cm)"] ? `&bull; hauteur : ${plant["taille (H en cm)"]}` : "",
+                /* plant["floraison / récolte"] ? `&bull; ${harvestLabel} : ${plant["floraison / récolte"]}` : "", */
+            ];
+
+            const list = document.createElement("div");
+            list.classList.add("details");
+            items.forEach(html => list.appendChild(el("div", null, html)));
+            return list;
+        }
+
+        function createMonthsList(plant) {
+            const primaryColor = plant["type"] === "ornementale" ? "ornerose" : plant["type"] === "potagère" ? "potorange" : "arovert";
+
+            const months = el("div", "months");
+            const items = [
+                "J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"
+            ]
+            let activeList = plant["floraison / récolte"].split(" ");
+            let year = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+            let getStart = year.indexOf(activeList[0]);
+            let getEnd = year.indexOf(activeList[2]);
+            console.log(activeList, getStart, getEnd);
+
+            items.forEach((html, i) => months.appendChild(el("div", `${i >= getStart && i <= getEnd ? `bg-bg-${primaryColor}` : ""}`, html)));
+            return months;
+        }
+
+        // ---------------------------------------------------------------------------
+        // Build a complete plant card (section) for one plant row.
+        // Structure: name → latin name → picture → text (description + details)
+        // ---------------------------------------------------------------------------
+        function createPlantCard(plant) {
+            const primaryColor = plant["type"] === "ornementale" ? "ornerose" : plant["type"] === "potagère" ? "potorange" : "arovert";
+
+            const sectionWrapper = el("div", `bg-bg-${primaryColor}`);
+            const section = el("div", `section bg-${primaryColor}`);
+
+
+            const picture = el("div", "picture");
+            picture.appendChild(createPlantImage(plant));
+            picture.appendChild(el("img", `bg-${primaryColor}-circle`));
+
+            const details = el("div");
+            details.appendChild(createDetailsList(plant));
+
+            const months = createMonthsList(plant)
+
+            const harvestLabel = plant["type"] !== "ornementale" ? "récolte" : "floraison";
+
+
+            const text = el("div", "text");
+            text.appendChild(el("div", "description", plant["description"]));
+
+            const wrapper = el("div", "bottom-desc")
+            wrapper.appendChild(details)
+            wrapper.appendChild(el("div", `type ${primaryColor}`, harvestLabel))
+            wrapper.appendChild(months);
+            /* text.appendChild(details);
+            text.appendChild(el("div", `type ${primaryColor}`, harvestLabel));
+            text.appendChild(months); */
+
+            section.appendChild(el("div", `name ${primaryColor}`, plant["Nom commun"]));
+            section.appendChild(el("div", "latin-name", plant["Nom latin"]));
+            section.appendChild(picture);
+            section.appendChild(text);
+            section.appendChild(wrapper);
+
+            return sectionWrapper.appendChild(section);
+        }
+
+        // ---------------------------------------------------------------------------
+        // Return the current print sheet, or create a new one every 4 cards.
+        // Each sheet holds exactly 4 plant cards (2×2 grid when printed).
+        // ---------------------------------------------------------------------------
+        function createOrGetSheet(page, cardIndex) {
+            if (cardIndex % 4 === 0) {
+                const sheet = el("div", "sheet print");
+                page.appendChild(sheet);
+                return sheet;
+            }
+            return page.lastElementChild;
+        }
+
+        // ---------------------------------------------------------------------------
+        // Render all filtered plant rows into the page container.
+        // ---------------------------------------------------------------------------
+        function renderPlants(plants) {
+            const page = document.getElementById("page");
+
+            // Only render rows that have a description and are not a "Fiche descriptive"
+            const printable = plants.filter(p => p.description && !p["Fiche descriptive"]);
+
+            printable.forEach((plant, index) => {
+                const sheet = createOrGetSheet(page, index);
+                sheet.appendChild(createPlantCard(plant));
+            });
+        }
+
+        // ---------------------------------------------------------------------------
+        // Entry point: parse the selected CSV file and kick off rendering.
+        // ---------------------------------------------------------------------------
+        document.getElementById('fileInput').addEventListener('change', function (event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            Papa.parse(file, {
+                header: true,
+                complete: (results) => renderPlants(results.data),
+                error: (error) => console.error('Error parsing CSV:', error),
+            });
+        });
+    </script>
+
+</body>
+
+</html>

@@ -26,8 +26,6 @@
   <section class="import-csv">
     <input type="file" id="fileInput" accept=".csv" class="hidden"/>
     <label for="fileInput" class="csvFile">Choose CSV file</label>
-    <div></div>
-    <!-- <input type="file" id="fileInput" accept=".csv"> -->
   </section>
   <div class="page" id="page">
 
@@ -46,11 +44,22 @@
                 Papa.parse(file, {
                     header: true,
                     complete: function(results) {
-                      const resultsToPrint = results.data.filter(element => element["a imprimer"].toLowerCase().includes("oui"))
-                      console.log('resultsToPrint', resultsToPrint.length);
+                      /* console.log(results.data.filter(element => element["fournisseur"].includes("Kokopelli")).map(element => {
+                        return {
+                          "nom commun" : element["Nom commun"],
+                          "nom latin" : element["Nom latin"],
+                          "fournisseur" : element["fournisseur"],
+                          "type" : element["type"],
+                          "cycle" : element["cycle"]
+                        }
+                      })) */
+                      // const resultsToPrint = results.data.filter(element => element["a imprimer"].toLowerCase().includes("oui"))
+                      /* const resultsToPrint = results.data;
+                      console.log('resultsToPrint', resultsToPrint); */
+                      const resultsToPrint = results.data.filter(element => element.description && !element['Fiche descriptive'])
+                      console.log('resultsToPrint', resultsToPrint.length, resultsToPrint)
                       resultsToPrint.forEach((element, index) => {
                           let page = document.getElementById("page");
-                          /* let pageNumber = Math.ceil(index / 4); */
 
                           let sheet
                           if ( index % 4 === 0) {
@@ -66,19 +75,27 @@
                           section.classList.add("section");
                           sheet.appendChild(section);
 
-                          /* Description */
+                          // Description
                           const name = document.createElement("div");
                           name.classList.add("name");
+                          /* name.innerHTML = element["Nom commun"]; */
                           name.innerHTML = element["Nom commun"];
                           const latinName = document.createElement("div");
                           latinName.classList.add("latin-name");
+                          /* latinName.innerHTML = element["Nom latin"]; */
                           latinName.innerHTML = element["Nom latin"];
                           const picture = document.createElement("div");
                           picture.classList.add("picture");
                           const image = document.createElement("img");
-                          image.src = element["picture"];
+                          /* image.src = element["picture"]; */
+                          if (element["custom image"]) {
+                            image.src = `./plants/${element["custom image"]}.jpg`;
+                          } else {
+                            image.src = element["picture"];
+                          }
                           const description = document.createElement("div");
                           description.classList.add("description");
+                          /* description.innerHTML = element["description"]; */
                           description.innerHTML = element["description"];
                           const text = document.createElement("div");
                           text.classList.add("text");
@@ -90,20 +107,23 @@
                           const cycle = document.createElement("li");
                           cycle.innerHTML = element["cycle"] ? "&bull; " + element["cycle"] : "";
                           const height = document.createElement("li");
-                          height.innerHTML = element["taille (H en m)"] ? "&bull; " + element["taille (H en m)"] : "";
-                          const type = document.createElement("li");
-                          type.innerHTML = element["type"] ? "&bull; " + element["type"] : "";
+                          /* height.innerHTML = element["taille (H en m)"] ? "&bull; " + element["taille (H en m)"] : ""; */
+                          height.innerHTML = element["taille (H en cm)"] ? "&bull; hauteur : " + element["taille (H en cm)"] : "";
+                          /* const type = document.createElement("li");
+                          type.innerHTML = element["type"] ? "&bull; " + element["type"] : ""; */
                           const bloom = document.createElement("li");
-                          const prefix = element["type"] !== "ornementale" ? "récolte " : "floraison " ;
-                          bloom.innerHTML = element["floraison"] ? "&bull; " + prefix + element["floraison"] : "";
+                          const prefix = element["type"] !== "ornementale" ? "récolte : " : "floraison : " ;
+                          bloom.innerHTML = element["floraison / récolte"] ? "&bull; " + prefix + element["floraison / récolte"] : "";
+                          /* bloom.innerHTML = element["floraison/récolte"] ? "&bull; " + prefix + element["floraison/récolte"] : ""; */
 
-                          /* Appendchild */
+
+                          // Appendchild
                           section.appendChild(name);
                           section.appendChild(latinName);
                           section.appendChild(picture).appendChild(image);
                           section.appendChild(text).appendChild(description)
                           text.appendChild(details).appendChild(unorderedList);
-                          unorderedList.appendChild(type);
+                          /* unorderedList.appendChild(type); */
                           unorderedList.appendChild(cycle);
                           unorderedList.appendChild(height);
                           unorderedList.appendChild(exposition);
@@ -116,6 +136,6 @@
                 });
             }
         });
-    </script>
+  </script>
 </body>
 </html>

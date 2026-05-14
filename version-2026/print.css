@@ -1,0 +1,14 @@
+header, section {
+  display: none;
+}
+
+.print {
+  visibility: visible;
+}
+
+@page { margin: 0 }
+
+/** Fix for Chrome issue #273306 **/
+@media print {
+  .page { width: 210mm }
+}

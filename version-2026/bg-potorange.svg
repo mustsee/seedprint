@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="105.00007mm"
+   height="147.9998mm"
+   viewBox="0 0 105.00007 147.9998"
+   version="1.1"
+   id="svg1"
+   xml:space="preserve"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
+     id="defs1"><clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath142"><path
+         d="M 0,0 H 297.638 V 419.528 H 0 Z"
+         transform="translate(-12.3386,-411.86231)"
+         id="path142" /></clipPath><clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath144"><path
+         d="M 0,0 H 297.638 V 419.528 H 0 Z"
+         transform="translate(-14.813398,-410.19241)"
+         id="path144" /></clipPath></defs><g
+     id="g101"
+     transform="matrix(0.26458333,0,0,0.26458334,-220.58344,-3.5735974e-4)"><g
+       id="g102"><path
+         id="path102"
+         d="M 0,0 H 297.638 V 419.527 H 0 Z"
+         style="fill:#bfba93;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         transform="matrix(1.3333333,0,0,-1.3333333,833.70133,559.37067)" /></g><g
+       id="g140"><path
+         id="path141"
+         d="m 0,0 c -0.004,-0.479 -0.167,-4.673 -4.669,-4.673 h -1 v -1 -392.851 -0.992 l 0.996,-0.008 C -4.195,-399.528 0,-399.69 0,-404.193 v -1 h 1 270.961 0.992 l 0.008,0.996 c 0.003,0.479 0.166,4.673 4.669,4.673 h 1 v 1 392.851 0.992 l -0.996,0.008 c -0.479,0.004 -4.673,0.166 -4.673,4.669 v 1 h -1 L 1,0.996 H 0.008 Z"
+         style="fill:none;stroke:#c95a26;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(1.3333333,0,0,-1.3333333,850.1528,10.220933)"
+         clip-path="url(#clipPath142)" /><path
+         id="path143"
+         d="m 0,0 c -0.525,-2.333 -2.173,-4.874 -5.478,-5.516 v -389.863 c 2.333,-0.525 4.873,-2.174 5.515,-5.478 h 267.974 c 0.525,2.333 2.173,4.873 5.478,5.515 V -5.478 c -2.333,0.524 -4.873,2.173 -5.515,5.478 z"
+         style="fill:none;stroke:#c95a26;stroke-width:0.668;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(1.3333333,0,0,-1.3333333,853.45253,12.447467)"
+         clip-path="url(#clipPath144)" /></g></g></svg>
